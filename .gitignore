@@ -1,0 +1,51 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+# build de Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# produccion
+/dist
+
+# testing
+/coverage
+
+# variables de entorno (nunca subir secretos)
+.env
+.env*.local
+.env.production
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# reportes de Lighthouse generados en local
+/lighthouse-reports/*.html
+/lighthouse-reports/*.json
+!/lighthouse-reports/.gitkeep
+
+# editores / sistema operativo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

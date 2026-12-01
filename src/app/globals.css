@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — tema oscuro con acento verde.
+ *
+ * Es un tema UNICO y oscuro por decision de diseno: el fondo no cambia con
+ * `prefers-color-scheme`. Al declararse como variables de tema, Tailwind
+ * genera las utilidades (`bg-surface`, `text-ink`, `border-line`...) y toda la
+ * interfaz queda consistente sin clases `dark:` duplicadas, sin JavaScript de
+ * tema y, por tanto, sin parpadeo ni CLS al cargar.
+ *
+ * Contraste: los textos sobre `--color-page` superan AA (>= 4.5:1) y los
+ * botones de marca usan `--color-brand-contrast` (verde claro + texto casi
+ * negro), no blanco, que sobre verde no alcanzaria el minimo legible.
+ *
+ * La tipografia usa la pila del sistema: cero peticiones de fuentes, cero
+ * FOUT/FOIT y el mejor LCP posible en el catalogo.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  --color-page: #070f0c;
+  --color-surface: #0f1915;
+  --color-surface-muted: #16231d;
+  --color-line: #1f3029;
+  --color-line-strong: #2f4539;
+
+  --color-ink: #eef7f1;
+  --color-ink-muted: #a3b8ac;
+  --color-ink-subtle: #7d9388;
+
+  --color-brand: #22c55e;
+  --color-brand-hover: #4ade80;
+  /* Texto que va ENCIMA de `--color-brand`. */
+  --color-brand-contrast: #04140c;
+  --color-brand-soft: #10291c;
+  --color-brand-ink: #86efac;
+
+  --color-success: #4ade80;
+  --color-success-soft: #10291c;
+  --color-danger: #fca5a5;
+  --color-danger-soft: #2d1719;
+  --color-warning: #fcd34d;
+  --color-warning-soft: #2b2110;
+  --color-info: #93c5fd;
+  --color-info-soft: #0f1f33;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Barras de scroll, inputs y controles nativos en oscuro. */
+    color-scheme: dark;
+    background-color: var(--color-page);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Foco visible y consistente en todos los elementos interactivos (a11y). */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* `img` sin dimensiones es la causa mas comun de CLS. */
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-brand-contrast);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Placeholder animado de los estados de carga (loading.tsx / Suspense). */
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-surface-muted) 0%,
+      var(--color-line-strong) 50%,
+      var(--color-surface-muted) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}

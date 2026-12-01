@@ -1,0 +1,2 @@
+# Guarda aqui los informes HTML/JSON generados con `npm run lighthouse`.
+# El .gitignore excluye los informes pero conserva esta carpeta.
